@@ -4,40 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DevLens</title>
+    <link rel="icon" type="image/x-icon" href="assets/devlens_favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/devlens_favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/devlens_favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#0D1117">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <header class="hero">
-            <h1>DevLens</h1>
-            <p>GitHub developer analytics and repo insights in one dashboard.</p>
-        </header>
-
-        <section class="search-panel">
-            <label for="username">GitHub Username</label>
-            <div class="search-controls">
-                <input type="text" id="username" placeholder="Enter GitHub username" autocomplete="username">
-                <button id="btn" type="button">Analyze Profile</button>
+        <header class="topbar">
+            <div class="brand">
+                <img class="brand-logo" src="assets/logo.png" alt="DevLens logo" width="40" height="40">
+                <div>
+                    <p class="brand-title">DevLens</p>
+                    <p class="brand-subtitle">GitHub developer analytics</p>
+                </div>
             </div>
-        </section>
+
+            <div class="topbar-search">
+                <label class="screen-reader-text" for="username">GitHub Username</label>
+                <div class="search-controls">
+                    <input type="text" id="username" placeholder="Enter GitHub username" autocomplete="username">
+                    <button id="btn" type="button">Analyze</button>
+                </div>
+            </div>
+        </header>
 
         <div id="message" class="message" aria-live="polite"></div>
 
-        <section class="dashboard-grid">
-            <article id="profile" class="card profile-card"></article>
-            <article id="repoStats" class="card stats-card"></article>
-            <article id="languageAnalysis" class="card"></article>
-            <article id="topRepositories" class="card"></article>
-            <article id="activitySummary" class="card activity-card"></article>
-            <article id="deployment" class="card deployment-card"></article>
-            <article class="chart-card">
+        <section class="dashboard-top">
+            <article id="profile" class="panel profile-panel"></article>
+            <article id="repoStats" class="stats-section"></article>
+        </section>
+
+        <section class="dashboard-row">
+            <article id="languageAnalysis" class="panel language-panel"></article>
+        </section>
+
+        <section class="charts-row">
+            <article class="chart-panel">
                 <h2>💻 Language Distribution</h2>
                 <canvas id="languageChart"></canvas>
             </article>
-            <article class="chart-card">
+            <article class="chart-panel">
                 <h2>⭐ Stars by Repository</h2>
                 <canvas id="starsChart"></canvas>
             </article>
+        </section>
+
+        <section id="topRepositories" class="panel repos-panel"></section>
+
+        <section class="dashboard-bottom">
+            <article id="activitySummary" class="panel"></article>
+            <article id="deployment" class="panel"></article>
         </section>
     </div>
 
