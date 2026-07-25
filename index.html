@@ -4,18 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DevLens</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <h1>DevLens</h1>
+        <header class="hero">
+            <h1>DevLens</h1>
+            <p>GitHub developer analytics and repo insights in one dashboard.</p>
+        </header>
 
-        <div class="user">
-            <label for="username">GitHub Username:</label>
-            <input type="text" id="username" placeholder="Enter GitHub username">
-        </div>
+        <section class="search-panel">
+            <label for="username">GitHub Username</label>
+            <div class="search-controls">
+                <input type="text" id="username" placeholder="Enter GitHub username" autocomplete="username">
+                <button id="btn" type="button">Analyze Profile</button>
+            </div>
+        </section>
 
-        <button id="btn">Analyze Profile</button>
+        <div id="message" class="message" aria-live="polite"></div>
+
+        <section class="dashboard-grid">
+            <article id="profile" class="card profile-card"></article>
+            <article id="repoStats" class="card stats-card"></article>
+            <article id="languageAnalysis" class="card"></article>
+            <article id="topRepositories" class="card"></article>
+            <article id="activitySummary" class="card activity-card"></article>
+            <article id="deployment" class="card deployment-card"></article>
+            <article class="chart-card">
+                <h2>💻 Language Distribution</h2>
+                <canvas id="languageChart"></canvas>
+            </article>
+            <article class="chart-card">
+                <h2>⭐ Stars by Repository</h2>
+                <canvas id="starsChart"></canvas>
+            </article>
+        </section>
     </div>
-    <script src="devlens.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/devlens.js"></script>
 </body>
 </html>
